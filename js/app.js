@@ -6,6 +6,11 @@ import { mostrarProductos } from './ui/productUi.js';
 
 const tabla = document.querySelector("#productos-tabla");
 
+const formulario = document.querySelector("#producto-form");
+
+
+
+
 console.log(tabla)
 
 console.log("Aplicación de inventario iniciada");
@@ -70,5 +75,25 @@ tabla.addEventListener("click", function(event) {
 
         mostrarProductos(obtenerProductos());
     }
+
+});
+
+
+
+// Escuchar envío del formulario
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const datosFormulario = new FormData(formulario);
+
+    const producto = {
+        nombre: datosFormulario.get("nombre"),
+        categoria: datosFormulario.get("categoria"),
+        precio: Number(datosFormulario.get("precio")),
+        stock: Number(datosFormulario.get("stock"))
+    };
+
+    console.log(producto);
 
 });

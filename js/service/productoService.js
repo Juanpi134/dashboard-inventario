@@ -11,3 +11,18 @@ export function buscarProductoPorId(id) {
 export function filtrarProductosPorCategoria(categoria) {
     return productos.filter(producto => producto.categoria === categoria);
 }
+
+
+export function crearProducto(producto) {
+    const existeProducto = productos.some(
+        productoActual => productoActual.id === producto.id
+    );
+
+    if (existeProducto) {
+        return false;
+    }
+
+    productos.push(producto);
+
+    return true;
+}

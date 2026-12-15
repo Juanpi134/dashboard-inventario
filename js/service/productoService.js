@@ -101,22 +101,39 @@ export function modificarProducto(id, nuevosDatos) {
 
 
 export function eliminarProducto(id) {
+
     const indice = productos.findIndex(
         producto => producto.id === id
     );
 
     if (indice === -1) {
-        return false;
+        return {
+            exito: false,
+            mensaje: "No se encontró el producto"
+        };
     }
 
-    productos.splice(indice, 1);    
+    const productoEliminado = productos[indice];
 
-    guardarProductos(productos);
+    productos.splice(indice, 1);
 
+    const guardado = guardarProductos(productos);
 
-    return true;
+    if (!guardado) {
+
+        productos.splice(indice, 0, productoEliminado);
+
+        return {
+            exito: false,
+            mensaje: "No se pudo guardar la eliminación"
+        };
+    }
+
+    return {
+        exito: true,
+        mensaje: "Producto eliminado correctamente"
+    };
 }
-
 
 
 export function filtrarProductosPorStock() {

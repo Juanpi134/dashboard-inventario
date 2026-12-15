@@ -2,7 +2,7 @@ import { productos } from './data/productos.js'
 
 import { obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, crearProducto, modificarProducto, eliminarProducto, buscarProductosPorNombre, obtenerEstadisticasProductos } from "./service/productoService.js";
 
-import { mostrarProductos , mostrarEstadisticas} from './ui/productUi.js';
+import { mostrarProductos, mostrarEstadisticas } from './ui/productUi.js';
 
 const tabla = document.querySelector("#productos-tabla");
 
@@ -54,7 +54,6 @@ const nuevoProducto = {
 };
 
 
-crearProducto(nuevoProducto);
 
 //modificamos el producto
 modificarProducto(5, {
@@ -101,7 +100,6 @@ formulario.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
-
     const datosFormulario = new FormData(formulario);
 
     const producto = {
@@ -111,23 +109,14 @@ formulario.addEventListener("submit", function (event) {
         stock: Number(datosFormulario.get("stock"))
     };
 
-
     let resultado;
-
 
     if (productoEnEdicionId !== null) {
 
-        const exito = modificarProducto(
+        resultado = modificarProducto(
             productoEnEdicionId,
             producto
         );
-
-        resultado = {
-            exito,
-            mensaje: exito
-                ? "Producto actualizado correctamente"
-                : "No se encontró el producto"
-        };
 
     } else {
 
@@ -142,9 +131,6 @@ formulario.addEventListener("submit", function (event) {
     }
 
     actualizarInterfaz();
-
-
-    mostrarProductos(obtenerProductos());
 
     formulario.reset();
 
@@ -195,7 +181,13 @@ tabla.addEventListener("click", function (event) {
 
     const id = Number(botonEliminar.dataset.id);
 
-    eliminarProducto(id);
+    const resultado = eliminarProducto(id);
+
+    if (!resultado.exito) {
+        return;
+    }
+
+    actualizarInterfaz();
 
     if (productoEnEdicionId === id) {
 
@@ -209,7 +201,8 @@ tabla.addEventListener("click", function (event) {
         botonCancelarEdicion.hidden = true;
     }
 
-    mostrarProductos(obtenerProductos());
+    actualizarInterfaz();
+
 });
 
 
@@ -292,7 +285,7 @@ function actualizarListado() {
         );
     }
 
-      productosFiltrados = ordenarProductos(
+    productosFiltrados = ordenarProductos(
         productosFiltrados,
         criterio
     );
@@ -368,3 +361,6 @@ function ordenarProductos(productos, criterio) {
 
 
 ordenProductos.addEventListener("change", actualizarListado);
+
+
+actualizarInterfaz();

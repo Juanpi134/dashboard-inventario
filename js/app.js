@@ -53,3 +53,18 @@ console.log(obtenerProductos())
 
 
 mostrarProductos(productos);
+
+
+
+tabla.addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("btn-eliminar")) {
+
+        const id = Number(event.target.dataset.id);
+
+        eliminarProducto(id);
+
+        mostrarProductos(obtenerProductos());
+    }
+
+});

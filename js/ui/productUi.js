@@ -1,7 +1,14 @@
 export function mostrarProductos(productos) {
     const tabla = document.querySelector("#productos-tabla");
 
+    const mensajeSinResultados = document.querySelector("#sin-resultados");
+
+
     tabla.innerHTML = "";
+
+
+    mensajeSinResultados.hidden = productos.length > 0;
+
 
     productos.forEach(producto => {
         const fila = document.createElement("tr");
@@ -27,7 +34,7 @@ export function mostrarProductos(productos) {
         botonEditar.dataset.id = producto.id;
         botonEditar.classList.add("btn-editar");
 
-        celdaAcciones.append(botonEditar,botonEliminar);
+        celdaAcciones.append(botonEditar, botonEliminar);
 
         fila.append(
             celdaNombre,

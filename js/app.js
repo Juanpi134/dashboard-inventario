@@ -2,6 +2,8 @@ import {productos} from './data/productos.js'
 
 import {obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, crearProducto, modificarProducto, eliminarProducto} from "./service/productoService.js";
 
+import { mostrarProductos } from './ui/productUi.js';
+
 console.log("Aplicación de inventario iniciada");
 
 
@@ -47,3 +49,7 @@ eliminarProducto(2);
 
 //obtenemos los productos nuevamente
 console.log(obtenerProductos())
+
+
+
+mostrarProductos(productos);

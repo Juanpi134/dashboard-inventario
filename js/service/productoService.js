@@ -134,3 +134,26 @@ export function buscarProductosPorNombre(nombre) {
 
 
 
+export function obtenerEstadisticasProductos() {
+
+    const totalProductos = productos.length;
+
+    const productosDisponibles = productos.filter(producto =>
+        producto.stock > 0
+    ).length;
+
+    const productosAgotados = productos.filter(producto =>
+        producto.stock === 0
+    ).length;
+
+    const valorInventario = productos.reduce((total, producto) => {
+        return total + (producto.precio * producto.stock);
+    }, 0);
+
+    return {
+        totalProductos,
+        productosDisponibles,
+        productosAgotados,
+        valorInventario
+    };
+}

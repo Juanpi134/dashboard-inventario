@@ -1,4 +1,5 @@
 import { productos } from "../data/productos.js";
+import { guardarProductos } from "../data/productosStorage.js";
 
 export function obtenerProductos() {
     return productos;
@@ -66,6 +67,7 @@ export function crearProducto(producto) {
     };
 
     productos.push(nuevoProducto);
+    guardarProductos(productos);
 
     return {
         exito: true,
@@ -91,6 +93,9 @@ export function modificarProducto(id, nuevosDatos) {
         id: productos[indice].id
     };
 
+    guardarProductos(productos);
+
+
     return true;
 }
 
@@ -104,7 +109,10 @@ export function eliminarProducto(id) {
         return false;
     }
 
-    productos.splice(indice, 1);
+    productos.splice(indice, 1);    
+
+    guardarProductos(productos);
+
 
     return true;
 }

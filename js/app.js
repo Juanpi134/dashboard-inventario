@@ -4,6 +4,10 @@ import {obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, cre
 
 import { mostrarProductos } from './ui/productUi.js';
 
+const tabla = document.querySelector("#productos-tabla");
+
+console.log(tabla)
+
 console.log("Aplicación de inventario iniciada");
 
 

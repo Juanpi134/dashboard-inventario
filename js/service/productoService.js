@@ -26,3 +26,38 @@ export function crearProducto(producto) {
 
     return true;
 }
+
+
+
+export function modificarProducto(id, nuevosDatos) {
+    const indice = productos.findIndex(
+        producto => producto.id === id
+    );
+
+    if (indice === -1) {
+        return false;
+    }
+
+    productos[indice] = {
+        ...productos[indice],
+        ...nuevosDatos
+    };
+
+    return true;
+}
+
+
+
+export function eliminarProducto(id) {
+    const indice = productos.findIndex(
+        producto => producto.id === id
+    );
+
+    if (indice === -1) {
+        return false;
+    }
+
+    productos.splice(indice, 1);
+
+    return true;
+}

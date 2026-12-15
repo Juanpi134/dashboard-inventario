@@ -80,6 +80,7 @@ tabla.addEventListener("click", function(event) {
 });
 
 
+let productoEnEdicionId = null;
 
 // Escuchar envío del formulario
 formulario.addEventListener("submit", function(event) {
@@ -96,7 +97,29 @@ formulario.addEventListener("submit", function(event) {
         stock: Number(datosFormulario.get("stock"))
     };
 
-    const resultado = crearProducto(producto);
+
+    let resultado;
+
+
+    if (productoEnEdicionId !== null) {
+
+        const exito = modificarProducto(
+            productoEnEdicionId,
+            producto
+        );
+
+        resultado = {
+            exito,
+            mensaje: exito
+                ? "Producto actualizado correctamente"
+                : "No se encontró el producto"
+        };
+
+    } else {
+
+        resultado = crearProducto(producto);
+
+    }
 
     mensajeFormulario.textContent = resultado.mensaje;
 
@@ -108,8 +131,51 @@ formulario.addEventListener("submit", function(event) {
 
     formulario.reset();
 
+    productoEnEdicionId = null;
+
+    formulario.querySelector("button[type='submit']").textContent =
+        "Registrar producto";
+
 
 });
 
 
+tabla.addEventListener("click", function(event) {
+
+    const botonEditar = event.target.closest(".btn-editar");
+
+    if (botonEditar) {
+        const id = Number(botonEditar.dataset.id);
+
+        const producto = buscarProductoPorId(id);
+
+        if (!producto) {
+            return;
+        }
+
+        productoEnEdicionId = id;
+
+        formulario.elements.nombre.value = producto.nombre;
+        formulario.elements.categoria.value = producto.categoria;
+        formulario.elements.precio.value = producto.precio;
+        formulario.elements.stock.value = producto.stock;
+
+        formulario.querySelector("button[type='submit']").textContent =
+            "Guardar cambios";
+
+        return;
+    }
+
+    const botonEliminar = event.target.closest(".btn-eliminar");
+
+    if (!botonEliminar) {
+        return;
+    }
+
+    const id = Number(botonEliminar.dataset.id);
+
+    eliminarProducto(id);
+
+    mostrarProductos(obtenerProductos());
+});
 

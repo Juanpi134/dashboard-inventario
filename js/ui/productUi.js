@@ -27,7 +27,7 @@ export function mostrarProductos(productos) {
         botonEditar.dataset.id = producto.id;
         botonEditar.classList.add("btn-editar");
 
-        celdaAcciones.appendChild(botonEditar,botonEliminar);
+        celdaAcciones.append(botonEditar,botonEliminar);
 
         fila.append(
             celdaNombre,

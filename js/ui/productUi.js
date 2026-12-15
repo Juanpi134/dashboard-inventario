@@ -10,17 +10,24 @@ export function mostrarProductos(productos) {
         const celdaCategoria = document.createElement("td");
         const celdaPrecio = document.createElement("td");
         const celdaStock = document.createElement("td");
+        const celdaAcciones = document.createElement("td");
 
+        const botonEliminar = document.createElement("button");
         celdaNombre.textContent = producto.nombre;
         celdaCategoria.textContent = producto.categoria;
         celdaPrecio.textContent = `$${producto.precio}`;
         celdaStock.textContent = producto.stock;
 
+        botonEliminar.textContent = "Eliminar";
+        botonEliminar.dataset.id = producto.id;
+        botonEliminar.classList.add("btn-eliminar");
+
         fila.append(
             celdaNombre,
             celdaCategoria,
             celdaPrecio,
-            celdaStock
+            celdaStock,
+            celdaAcciones
         );
 
         tabla.appendChild(fila);

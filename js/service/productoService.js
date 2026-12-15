@@ -134,8 +134,3 @@ export function buscarProductosPorNombre(nombre) {
 
 
 
-export function filtrarProductosPorCategoria(categoria) {
-    return productos.filter(
-        producto => producto.categoria === categoria
-    );
-}

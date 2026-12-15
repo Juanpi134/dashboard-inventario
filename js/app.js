@@ -13,6 +13,11 @@ const mensajeFormulario = document.querySelector("#mensaje-formulario");
 const botonCancelarEdicion = document.querySelector("#cancelar-edicion");
 
 const inputBusqueda = document.querySelector("#buscar-producto");
+
+const filtroCategoria = document.querySelector("#filtro-categoria");
+
+const filtroStock = document.querySelector("#filtro-stock");
+
 console.log(tabla)
 
 console.log("Aplicación de inventario iniciada");
@@ -243,20 +248,43 @@ function actualizarListado() {
 
     const termino = inputBusqueda.value.toLowerCase().trim();
     const categoria = filtroCategoria.value;
+    const disponibilidad = filtroStock.value;
 
     let productosFiltrados = obtenerProductos();
 
+    // Filtrar por nombre
     if (termino !== "") {
         productosFiltrados = productosFiltrados.filter(producto =>
             producto.nombre.toLowerCase().includes(termino)
         );
     }
 
+    // Filtrar por categoría
     if (categoria !== "") {
         productosFiltrados = productosFiltrados.filter(producto =>
             producto.categoria === categoria
         );
     }
 
+    // Filtrar por disponibilidad
+    if (disponibilidad === "disponibles") {
+        productosFiltrados = productosFiltrados.filter(producto =>
+            producto.stock > 0
+        );
+    }
+
+    if (disponibilidad === "agotados") {
+        productosFiltrados = productosFiltrados.filter(producto =>
+            producto.stock === 0
+        );
+    }
+
     mostrarProductos(productosFiltrados);
 }
+
+// Conectar los filtros
+inputBusqueda.addEventListener("input", actualizarListado);
+
+filtroCategoria.addEventListener("change", actualizarListado);
+
+filtroStock.addEventListener("change", actualizarListado);

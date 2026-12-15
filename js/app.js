@@ -1,6 +1,6 @@
 import { productos } from './data/productos.js'
 
-import { obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, crearProducto, modificarProducto, eliminarProducto } from "./service/productoService.js";
+import { obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, crearProducto, modificarProducto, eliminarProducto,  buscarProductosPorNombre } from "./service/productoService.js";
 
 import { mostrarProductos } from './ui/productUi.js';
 
@@ -12,6 +12,7 @@ const mensajeFormulario = document.querySelector("#mensaje-formulario");
 
 const botonCancelarEdicion = document.querySelector("#cancelar-edicion");
 
+const inputBusqueda = document.querySelector("#buscar-producto");
 console.log(tabla)
 
 console.log("Aplicación de inventario iniciada");
@@ -208,5 +209,17 @@ botonCancelarEdicion.addEventListener("click", function () {
     botonCancelarEdicion.hidden = true;
 
     mensajeFormulario.textContent = "";
+
+});
+
+
+
+inputBusqueda.addEventListener("input", function() {
+
+    const termino = inputBusqueda.value;
+
+    const productosFiltrados = buscarProductosPorNombre(termino);
+
+    mostrarProductos(productosFiltrados);
 
 });

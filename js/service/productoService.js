@@ -119,3 +119,15 @@ export function filtrarProductosPorStock() {
 export function filtrarProductosSinStock() {
     return productos.filter(producto => producto.stock === 0);
 }
+
+
+
+export function buscarProductosPorNombre(nombre) {
+
+    const termino = nombre.toLowerCase().trim();
+
+    return productos.filter(producto =>
+        producto.nombre.toLowerCase().includes(termino)
+    );
+
+}

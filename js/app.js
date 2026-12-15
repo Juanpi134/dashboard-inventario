@@ -8,6 +8,7 @@ const tabla = document.querySelector("#productos-tabla");
 
 const formulario = document.querySelector("#producto-form");
 
+const mensajeFormulario = document.querySelector("#mensaje-formulario");
 
 
 
@@ -85,7 +86,7 @@ formulario.addEventListener("submit", function(event) {
 
     event.preventDefault();
  
-    
+
     const datosFormulario = new FormData(formulario);
 
     const producto = {
@@ -95,6 +96,20 @@ formulario.addEventListener("submit", function(event) {
         stock: Number(datosFormulario.get("stock"))
     };
 
-    console.log(producto);
+    const resultado = crearProducto(producto);
+
+    mensajeFormulario.textContent = resultado.mensaje;
+
+    if (!resultado.exito) {
+        return;
+    }
+
+    mostrarProductos(obtenerProductos());
+
+    formulario.reset();
+
 
 });
+
+
+

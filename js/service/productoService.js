@@ -108,3 +108,14 @@ export function eliminarProducto(id) {
 
     return true;
 }
+
+
+
+export function filtrarProductosPorStock() {
+    return productos.filter(producto => producto.stock > 0);
+}
+
+
+export function filtrarProductosSinStock() {
+    return productos.filter(producto => producto.stock === 0);
+}

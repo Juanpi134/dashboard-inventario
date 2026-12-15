@@ -23,6 +23,9 @@ const contadorProductos = document.querySelector("#contador-productos");
 
 const mensajeSinResultados = document.querySelector("#sin-resultados");
 
+
+const ordenProductos = document.querySelector("#orden-productos");
+
 console.log(tabla)
 
 console.log("Aplicación de inventario iniciada");
@@ -257,6 +260,8 @@ function actualizarListado() {
     const termino = inputBusqueda.value.toLowerCase().trim();
     const categoria = filtroCategoria.value;
     const disponibilidad = filtroStock.value;
+    const criterio = ordenProductos.value;
+
 
     let productosFiltrados = obtenerProductos();
 
@@ -287,6 +292,12 @@ function actualizarListado() {
         );
     }
 
+      productosFiltrados = ordenarProductos(
+        productosFiltrados,
+        criterio
+    );
+
+
     contadorProductos.textContent =
         `Se encontraron ${productosFiltrados.length} productos`;
 
@@ -313,3 +324,47 @@ function actualizarInterfaz() {
 }
 
 
+
+function ordenarProductos(productos, criterio) {
+
+    const copia = [...productos];
+
+    switch (criterio) {
+
+        case "nombre-asc":
+            return copia.sort((a, b) =>
+                a.nombre.localeCompare(b.nombre)
+            );
+
+        case "nombre-desc":
+            return copia.sort((a, b) =>
+                b.nombre.localeCompare(a.nombre)
+            );
+
+        case "precio-asc":
+            return copia.sort((a, b) =>
+                a.precio - b.precio
+            );
+
+        case "precio-desc":
+            return copia.sort((a, b) =>
+                b.precio - a.precio
+            );
+
+        case "stock-asc":
+            return copia.sort((a, b) =>
+                a.stock - b.stock
+            );
+
+        case "stock-desc":
+            return copia.sort((a, b) =>
+                b.stock - a.stock
+            );
+
+        default:
+            return copia;
+    }
+}
+
+
+ordenProductos.addEventListener("change", actualizarListado);

@@ -87,12 +87,12 @@ export function modificarProducto(id, nuevosDatos) {
 
     productos[indice] = {
         ...productos[indice],
-        ...nuevosDatos
+        ...nuevosDatos,
+        id: productos[indice].id
     };
 
     return true;
 }
-
 
 
 export function eliminarProducto(id) {

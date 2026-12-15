@@ -1,6 +1,6 @@
-import {productos} from './data/productos.js'
+import { productos } from './data/productos.js'
 
-import {obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, crearProducto, modificarProducto, eliminarProducto} from "./service/productoService.js";
+import { obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, crearProducto, modificarProducto, eliminarProducto } from "./service/productoService.js";
 
 import { mostrarProductos } from './ui/productUi.js';
 
@@ -10,7 +10,7 @@ const formulario = document.querySelector("#producto-form");
 
 const mensajeFormulario = document.querySelector("#mensaje-formulario");
 
-
+const botonCancelarEdicion = document.querySelector("#cancelar-edicion");
 
 console.log(tabla)
 
@@ -44,8 +44,8 @@ crearProducto(nuevoProducto);
 
 //modificamos el producto
 modificarProducto(5, {
-    precio:60000,
-    stock:15
+    precio: 60000,
+    stock: 15
 })
 
 
@@ -66,7 +66,7 @@ mostrarProductos(productos);
 
 
 
-tabla.addEventListener("click", function(event) {
+tabla.addEventListener("click", function (event) {
 
     if (event.target.classList.contains("btn-eliminar")) {
 
@@ -83,10 +83,10 @@ tabla.addEventListener("click", function(event) {
 let productoEnEdicionId = null;
 
 // Escuchar envío del formulario
-formulario.addEventListener("submit", function(event) {
+formulario.addEventListener("submit", function (event) {
 
     event.preventDefault();
- 
+
 
     const datosFormulario = new FormData(formulario);
 
@@ -136,6 +136,7 @@ formulario.addEventListener("submit", function(event) {
     formulario.querySelector("button[type='submit']").textContent =
         "Registrar producto";
 
+    botonCancelarEdicion.hidden = true;
 
 });
 
@@ -145,6 +146,7 @@ tabla.addEventListener("click", function(event) {
     const botonEditar = event.target.closest(".btn-editar");
 
     if (botonEditar) {
+
         const id = Number(botonEditar.dataset.id);
 
         const producto = buscarProductoPorId(id);
@@ -163,6 +165,8 @@ tabla.addEventListener("click", function(event) {
         formulario.querySelector("button[type='submit']").textContent =
             "Guardar cambios";
 
+        botonCancelarEdicion.hidden = false;
+
         return;
     }
 
@@ -176,6 +180,33 @@ tabla.addEventListener("click", function(event) {
 
     eliminarProducto(id);
 
+    if (productoEnEdicionId === id) {
+
+        formulario.reset();
+
+        productoEnEdicionId = null;
+
+        formulario.querySelector("button[type='submit']").textContent =
+            "Registrar producto";
+
+        botonCancelarEdicion.hidden = true;
+    }
+
     mostrarProductos(obtenerProductos());
 });
 
+
+botonCancelarEdicion.addEventListener("click", function () {
+
+    formulario.reset();
+
+    productoEnEdicionId = null;
+
+    formulario.querySelector("button[type='submit']").textContent =
+        "Registrar producto";
+
+    botonCancelarEdicion.hidden = true;
+
+    mensajeFormulario.textContent = "";
+
+});

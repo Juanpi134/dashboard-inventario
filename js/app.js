@@ -214,12 +214,49 @@ botonCancelarEdicion.addEventListener("click", function () {
 
 
 
-inputBusqueda.addEventListener("input", function() {
+// inputBusqueda.addEventListener("input", function() {
 
-    const termino = inputBusqueda.value;
+//     const termino = inputBusqueda.value;
 
-    const productosFiltrados = buscarProductosPorNombre(termino);
+//     const productosFiltrados = buscarProductosPorNombre(termino);
+
+//     mostrarProductos(productosFiltrados);
+
+// });
+
+
+
+// filtroCategoria.addEventListener("change", function() {
+
+//     const categoria = filtroCategoria.value;
+
+//     const productosFiltrados =
+//         filtrarProductosPorCategoria(categoria);
+
+//     mostrarProductos(productosFiltrados);
+
+// });
+
+
+//creamos una funcion para limitar las busquedas
+function actualizarListado() {
+
+    const termino = inputBusqueda.value.toLowerCase().trim();
+    const categoria = filtroCategoria.value;
+
+    let productosFiltrados = obtenerProductos();
+
+    if (termino !== "") {
+        productosFiltrados = productosFiltrados.filter(producto =>
+            producto.nombre.toLowerCase().includes(termino)
+        );
+    }
+
+    if (categoria !== "") {
+        productosFiltrados = productosFiltrados.filter(producto =>
+            producto.categoria === categoria
+        );
+    }
 
     mostrarProductos(productosFiltrados);
-
-});
+}

@@ -47,3 +47,20 @@ export function mostrarProductos(productos) {
         tabla.appendChild(fila);
     });
 }
+
+
+
+export function mostrarEstadisticas(estadisticas) {
+
+    document.querySelector("#total-productos").textContent =
+        estadisticas.totalProductos;
+
+    document.querySelector("#productos-disponibles").textContent =
+        estadisticas.productosDisponibles;
+
+    document.querySelector("#productos-agotados").textContent =
+        estadisticas.productosAgotados;
+
+    document.querySelector("#valor-inventario").textContent =
+        `$${estadisticas.valorInventario.toLocaleString("es-AR")}`;
+}

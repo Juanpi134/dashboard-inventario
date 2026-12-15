@@ -1,8 +1,8 @@
 import { productos } from './data/productos.js'
 
-import { obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, crearProducto, modificarProducto, eliminarProducto, buscarProductosPorNombre } from "./service/productoService.js";
+import { obtenerProductos, buscarProductoPorId, filtrarProductosPorCategoria, crearProducto, modificarProducto, eliminarProducto, buscarProductosPorNombre, obtenerEstadisticasProductos } from "./service/productoService.js";
 
-import { mostrarProductos } from './ui/productUi.js';
+import { mostrarProductos , mostrarEstadisticas} from './ui/productUi.js';
 
 const tabla = document.querySelector("#productos-tabla");
 
@@ -137,6 +137,9 @@ formulario.addEventListener("submit", function (event) {
     if (!resultado.exito) {
         return;
     }
+
+    actualizarInterfaz();
+
 
     mostrarProductos(obtenerProductos());
 
@@ -298,5 +301,15 @@ filtroCategoria.addEventListener("change", actualizarListado);
 
 filtroStock.addEventListener("change", actualizarListado);
 
+
+
+function actualizarInterfaz() {
+
+    actualizarListado();
+
+    const estadisticas = obtenerEstadisticasProductos();
+
+    mostrarEstadisticas(estadisticas);
+}
 
 

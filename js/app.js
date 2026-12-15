@@ -84,7 +84,8 @@ tabla.addEventListener("click", function(event) {
 formulario.addEventListener("submit", function(event) {
 
     event.preventDefault();
-
+ 
+    
     const datosFormulario = new FormData(formulario);
 
     const producto = {

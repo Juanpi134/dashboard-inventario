@@ -14,17 +14,64 @@ export function filtrarProductosPorCategoria(categoria) {
 
 
 export function crearProducto(producto) {
-    const existeProducto = productos.some(
-        productoActual => productoActual.id === producto.id
-    );
 
-    if (existeProducto) {
-        return false;
+    // Validar nombre
+    if (typeof producto.nombre !== "string" || producto.nombre.trim() === "") {
+        return {
+            exito: false,
+            mensaje: "El nombre es obligatorio"
+        };
     }
 
-    productos.push(producto);
+    // Validar categoría
+    const categoriasPermitidas = [
+        "Perifericos",
+        "Monitores",
+        "Audio"
+    ];
 
-    return true;
+    if (!categoriasPermitidas.includes(producto.categoria)) {
+        return {
+            exito: false,
+            mensaje: "La categoría no es válida"
+        };
+    }
+
+    // Validar precio
+    if (!Number.isFinite(producto.precio) || producto.precio <= 0) {
+        return {
+            exito: false,
+            mensaje: "El precio debe ser mayor que cero"
+        };
+    }
+
+    // Validar stock
+    if (!Number.isInteger(producto.stock) || producto.stock < 0) {
+        return {
+            exito: false,
+            mensaje: "El stock debe ser un número entero igual o mayor que cero"
+        };
+    }
+
+    // Generar identificador
+    const siguienteId = Math.max(
+        ...productos.map(productoActual => productoActual.id),
+        0
+    ) + 1;
+
+    const nuevoProducto = {
+        ...producto,
+        id: siguienteId,
+        nombre: producto.nombre.trim()
+    };
+
+    productos.push(nuevoProducto);
+
+    return {
+        exito: true,
+        mensaje: "Producto registrado correctamente",
+        producto: nuevoProducto
+    };
 }
 
 

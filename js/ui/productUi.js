@@ -12,6 +12,7 @@ export function mostrarProductos(productos) {
         const celdaStock = document.createElement("td");
         const celdaAcciones = document.createElement("td");
         const botonEliminar = document.createElement("button");
+        const botonEditar = document.createElement("button");
 
         celdaNombre.textContent = producto.nombre;
         celdaCategoria.textContent = producto.categoria;
@@ -22,8 +23,11 @@ export function mostrarProductos(productos) {
         botonEliminar.dataset.id = producto.id;
         botonEliminar.classList.add("btn-eliminar");
 
+        botonEditar.textContent = "Editar";
+        botonEditar.dataset.id = producto.id;
+        botonEditar.classList.add("btn-editar");
 
-        celdaAcciones.appendChild(botonEliminar);
+        celdaAcciones.appendChild(botonEditar,botonEliminar);
 
         fila.append(
             celdaNombre,
